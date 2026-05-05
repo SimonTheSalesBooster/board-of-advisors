@@ -2,6 +2,8 @@
 
 This document describes how the 15 AI advisors coordinate. Two modes: the **daily autonomous cascade** (scheduled, runs every morning) and the **interactive board session** (on-demand, all advisors present for live debate).
 
+The cascade rests on a shared **ontology layer** .. one vocabulary every advisor reads and writes against. See [ONTOLOGY.md](./ONTOLOGY.md) for the full entity list, lifecycle, and ownership rules. The ontology is what lets the board compound instead of fragment. Drift here is the most expensive bug in the system.
+
 ---
 
 ## Mode 1: Daily Autonomous Cascade
@@ -174,6 +176,25 @@ Every board meeting ends with **PROPOSALS PENDING YOUR APPROVAL** .. numbered ac
 - Delta: 30 (70% probability of profit)
 - DTE: 45 days
 - Management: close at day 21 or 50% of max profit
+
+### Boris: Cascade Efficiency Audit
+
+Boris is the technical CTO advisor. He owns one extra responsibility: keeping the cascade fast and clean.
+
+Every run, Boris audits:
+
+- **Duplicated reads** .. two advisors pulling the same Notion DB or transcript when one shared fetch would do
+- **Redundant Discord posts** .. multiple advisors posting near-identical messages to the same channel (only Coach posts the synthesis)
+- **Slow handoffs** .. cascade steps where the next advisor waits on a prior advisor's incomplete output
+- **Tool sprawl** .. three integrations doing the work of one
+- **Ontology drift** .. new terms appearing in the BoardMeetingFile that are not defined in [ONTOLOGY.md](./ONTOLOGY.md)
+- **Dead steps** .. cascade entries that no longer change downstream decisions
+
+Output: a weekly Proposal with a precise list of cuts or consolidations, sized by minutes saved per cascade run and clarity gained.
+
+Rule: Boris never adds a new tool without proposing the removal of an existing one. The cascade gets simpler over time, not heavier.
+
+This is what makes the board a system that improves itself. Without an efficiency auditor every cascade tends toward bloat. Boris is the floor against entropy.
 
 ---
 
